@@ -1,74 +1,91 @@
-# Luis Alberto Méndez Gasca
+<div align="center">
 
-**AI Manager** · Economist · Data Scientist · AI/ML Engineer → Architect
+![Header](https://capsule-render.vercel.app/api?type=waving&height=200&color=0:0f2027,50:203a43,100:2c5364&text=Luis%20Alberto%20M%C3%A9ndez%20Gasca&fontColor=ffffff&fontSize=42&fontAlignY=35&desc=AI%20Manager%20%C2%B7%20Economist%20%C2%B7%20Data%20Scientist%20%C2%B7%20AI/ML%20Engineer%20%E2%86%92%20Architect&descSize=16&descAlignY=55)
 
-Building enterprise-grade AI systems for the pharmaceutical sector: LLM pipelines, multi-agent orchestration and MCP-based integrations running on AWS across full DEV → QA → PROD lifecycles.
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-mendezgasca-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/mendezgasca)
+[![Email](https://img.shields.io/badge/Email-contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:alberto_22295@hotmail.com)
+![Location](https://img.shields.io/badge/Mexico%20City%20·%20Toluca-MX-2ea44f?style=for-the-badge)
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-mendezgasca-0A66C2?logo=linkedin&logoColor=white)](https://linkedin.com/in/mendezgasca)
-[![Email](https://img.shields.io/badge/Email-alberto__22295%40hotmail.com-EA4335?logo=gmail&logoColor=white)](mailto:alberto_22295@hotmail.com)
-![Location](https://img.shields.io/badge/Mexico%20City%20%2F%20Toluca-MX-2ea44f)
+</div>
 
----
+Enterprise-grade AI systems for the pharmaceutical sector: LLM pipelines, multi-agent orchestration and MCP-based integrations on AWS, delivered across full **DEV → QA → PROD** lifecycles.
 
-## What I do
+7+ years translating complex information into high-impact decisions across research (European Institute of Consciousness Research · The Beckley Foundation), international organizations (UN/UNDP — 2030 Agenda) and regulated industry.
 
-I direct enterprise AI engineering for pharma: LLM-powered knowledge synthesis, recommendation and strategic-analytics pipelines, grounded in 7+ years across research (European Institute of Consciousness Research, The Beckley Foundation), international organizations (UN/UNDP — 2030 Agenda) and regulated industry.
+## ⚙️ Architecture I work in daily
 
-```text
-Architecture I work in daily:
-
-  ┌─ DEV ──────┐   ┌─ QA ───────┐   ┌─ PROD ─────┐
-  │ Docker     │ → │ Docker     │ → │ Docker     │     AWS EC2 · RDS
-  │ feature    │   │ release    │   │ main       │     Bitbucket pipelines
-  └────────────┘   └────────────┘   └────────────┘     Linux · CLI-first
-        ▲                                  │
-   Git / Bitbucket                   MCP servers · agents · OAuth
+```mermaid
+flowchart LR
+    dev["🔧 DEV<br/>Docker · feature branches"] -->|Bitbucket PR| qa["🧪 QA<br/>Docker · release"]
+    qa -->|approval gate| prod["🚀 PROD<br/>Docker · main"]
+    prod --- aws[("☁️ AWS<br/>EC2 · RDS")]
+    mcp["🔌 MCP servers<br/>Skills system"] --> prod
+    oauth["🔐 OAuth 2.0<br/>M365 · Graph"] --> mcp
+    agents["🤖 LLM agents<br/>LangGraph · RAG"] --> mcp
 ```
 
-## Current work — private portfolio (Laboratorios Silanes)
+## 🧪 Current work — private portfolio
 
-Most of my production code is private (regulated industry). What it does:
+Production code is private (regulated industry). What it does:
 
-### 🧬 Molecular search radars with automated hooks
-Pharmacological surveillance system: scheduled **radars** sweep molecular and clinical data sources; **automatic hooks** trigger downstream analysis and alerting when matches cross defined criteria. Python · AWS (EC2/RDS) · event-driven jobs across DEV/QA/PROD.
+| | Project | Description |
+|---|---|---|
+| 🧬 | **Molecular search radars** | Scheduled radars sweep molecular and clinical data sources; **automatic hooks** trigger downstream analysis and alerting on criteria matches. Python · AWS EC2/RDS · event-driven across DEV/QA/PROD |
+| 📋 | **Scientific report generation** | LLM pipelines drafting pharmacological research reports under established scientific criteria — structured extraction, citation discipline, validation gates. RAG + LangGraph with deterministic post-checks |
+| 🔌 | **MCP servers + Skills system** | Model Context Protocol servers exposing enterprise data/tooling as composable **skills** — safe, scoped capabilities (query, transform, report) with OAuth and per-role data scoping |
+| 🤖 | **AI enablers for analytics** | Bridges giving LLMs access to enterprise analytics software, returning **structured programmable prompts** — copy-ready artifacts that reproduce and automate analyses |
+| 🎙️ | **Audio-to-text agents** | Clinical transcription pipelines: speech → structured medical documentation with terminology normalization |
+| 🔐 | **OAuth & identity** | Device-code and delegated flows for Microsoft 365 / Graph; token lifecycle for headless agents |
 
-### 📋 Scientific research report generation under established standards
-LLM pipelines that draft pharmacological research reports constrained by predefined scientific criteria — structured extraction, citation discipline and validation gates before anything reaches a reviewer. RAG + multi-agent orchestration (LangGraph) with deterministic post-checks.
+## 🌐 Open source
 
-### 🔌 MCP servers with a Skills system
-Model Context Protocol servers exposing enterprise data and tooling to LLMs, organized as composable **skills** — each skill encapsulates a capability (query, transform, report) the model can invoke safely. Includes OAuth-secured access and per-role data scoping.
+- **[microsoftgraph/msgraph-sdk-python-core#1089](https://github.com/microsoftgraph/msgraph-sdk-python-core/pull/1089)** — cut ~20-25% of `GraphServiceClient` cold-import time by deferring an undeclared `requests` import (profiled with `python -X importtime`)
+- **[msgraph-sdk-python#904](https://github.com/microsoftgraph/msgraph-sdk-python/issues/904)** — import-time profiling and startup workaround for the SDK
+- **[Positron discussions](https://github.com/posit-dev/positron/discussions/14071)** — root-cause analysis: interpreter discovery in containerized pixi environments
 
-### 🤖 AI enablers for analytics platforms
-Bridges that give LLMs access to enterprise analytics software and return **structured, programmable prompts** — copy-ready artifacts users paste to reproduce and automate analyses. Prompt engineering as an interface contract, not an afterthought.
+## 🛠️ Stack
 
-### 🎙️ Audio-to-text agents
-Clinical transcription pipelines: speech → structured medical documentation, with terminology normalization for pharma workflows.
+<div align="center">
 
-### 🔐 OAuth & identity plumbing
-Device-code and delegated OAuth flows for Microsoft 365 / Graph integrations; token lifecycle handling for headless agents.
+[![Skills](https://skillicons.dev/icons?i=py,r,pytorch,tensorflow,sklearn,aws,azure,docker,fastapi,linux,bash,git,github,bitbucket,mysql,mongodb&perline=8)](https://skillicons.dev)
 
-## Open source
+![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-multi--agent-1C3C3C?style=for-the-badge)
+![MCP](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-7C3AED?style=for-the-badge)
+![RAG](https://img.shields.io/badge/RAG-retrieval--augmented-0EA5E9?style=for-the-badge)
+![OpenAI](https://img.shields.io/badge/OpenAI%20API-412991?style=for-the-badge&logo=openai&logoColor=white)
+![Claude](https://img.shields.io/badge/Claude-Anthropic-D97706?style=for-the-badge&logo=anthropic&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-DAX%20·%20M-F2C811?style=for-the-badge)
+![ArcGIS](https://img.shields.io/badge/ArcGIS-GIS-2C7AC3?style=for-the-badge)
 
-- [microsoftgraph/msgraph-sdk-python-core#1089](https://github.com/microsoftgraph/msgraph-sdk-python-core/pull/1089) — cut ~20-25% of `GraphServiceClient` cold-import time by deferring an undeclared `requests` import (profiled with `python -X importtime`).
-- [msgraph-sdk-python#904](https://github.com/microsoftgraph/msgraph-sdk-python/issues/904) — import-time profiling and workaround for the SDK's slow startup.
-- Active in community support: root-cause analysis in [Positron discussions](https://github.com/posit-dev/positron/discussions/14071) (interpreter discovery in containerized pixi environments).
+</div>
 
-## Stack
+**Engineering practice** — 3-environment delivery (DEV/QA/PROD) · Git (GitHub/Bitbucket) · OOP/functional · code review · OAuth2 · CLI-first workflow (WSL2 · tmux · nvim)
 
-**AI / LLM** — LangChain · LangGraph · MCP · RAG · multi-agent systems · OpenAI API · Anthropic/Claude · prompt engineering · NLP · computer vision
-**ML / Stats** — PyTorch · TensorFlow · scikit-learn · Bayesian inference · time series · econometrics · Monte Carlo
-**Cloud / Infra** — AWS (EC2 · RDS) · Azure · Docker · FastAPI · Linux · CLI/terminal-first workflow (WSL2, tmux, nvim)
-**Data** — Python · R · SQL/MySQL · NoSQL · ETL · Power BI (DAX/M) · Tableau · Plotly · ArcGIS/GIS
-**Engineering practice** — Git (GitHub/Bitbucket) · 3-environment delivery (DEV/QA/PROD) · OOP/functional · code review · OAuth2
+**Statistics & economics** — Bayesian inference · multivariate · time series · econometrics · Monte Carlo · forecasting · spatial analysis
 
-## Background
+## 🎓 Background
 
-- 🎓 **Engineering in AI** (foundational program) — TecNM, 2025–2026 · Applied AI, ML/DL/RL, Generative & Agentic AI
-- 🎓 **M.Sc. Data Science, Statistics & Probability** — UCJC Madrid (EU-recognized, research focus). Thesis: ML for consciousness-state classification from multimodal neuroimaging
-- 🎓 **B.Sc. Economics** — top 5% nationally (CENEVAL EGEL-ECO)
-- 📜 24 professional certifications: IBM (ML with Python, Honors), DeepLearning.AI, Microsoft (Azure Data Fundamentals), DataCamp, Meta, Packt
-- 🌍 Collaborations: UN/UNDP (official SDG report, State of Mexico) · European Institute of Consciousness Research · The Beckley Foundation · INAWE Observatory
+- **Engineering in AI** (foundational program) — TecNM, 2025–2026 · Applied AI, ML/DL/RL, Generative & Agentic AI
+- **M.Sc. Data Science, Statistics & Probability** — UCJC Madrid (EU-recognized, research focus) · Thesis: ML for consciousness-state classification from multimodal neuroimaging
+- **B.Sc. Economics** — top 5% nationally (CENEVAL EGEL-ECO)
+- **24 professional certifications** — IBM (ML with Python, Honors) · DeepLearning.AI · Microsoft · DataCamp · Meta · Packt
+- **Collaborations** — UN/UNDP (official SDG report, State of Mexico) · European Institute of Consciousness Research · The Beckley Foundation · INAWE Observatory
 
----
+## 📊 Activity
 
-![GitHub stats](https://github-readme-stats.vercel.app/api?username=Lamg222&show_icons=true&theme=default&hide_border=true)
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=Lamg222&show_icons=true&theme=tokyonight&hide_border=true&bg_color=00000000">
+  <img src="https://github-readme-stats.vercel.app/api?username=Lamg222&show_icons=true&theme=default&hide_border=true" alt="GitHub stats">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=Lamg222&theme=tokyo-night&hide_border=true&bg_color=00000000&area=true">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Lamg222&hide_border=true&area=true" alt="Activity graph">
+</picture>
+
+![Footer](https://capsule-render.vercel.app/api?type=waving&height=100&color=0:2c5364,50:203a43,100:0f2027&section=footer)
+
+</div>
