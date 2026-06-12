@@ -15,13 +15,52 @@ Enterprise-grade AI systems for the pharmaceutical sector: LLM pipelines, multi-
 ## ⚙️ Architecture I work in daily
 
 ```mermaid
-flowchart LR
-    dev["🔧 DEV<br/>Docker · feature branches"] -->|Bitbucket PR| qa["🧪 QA<br/>Docker · release"]
-    qa -->|approval gate| prod["🚀 PROD<br/>Docker · main"]
-    prod --- aws[("☁️ AWS<br/>EC2 · RDS")]
-    mcp["🔌 MCP servers<br/>Skills system"] --> prod
-    oauth["🔐 OAuth 2.0<br/>M365 · Graph"] --> mcp
-    agents["🤖 LLM agents<br/>LangGraph · RAG"] --> mcp
+flowchart TB
+    subgraph cicd["⚙️ Delivery pipeline — 3 environments"]
+        direction LR
+        git["📦 Git · Bitbucket"] -->|PR + code review| dev["🔧 DEV<br/>Docker · feature"]
+        dev -->|integration tests| qa["🧪 QA<br/>Docker · release"]
+        qa -->|approval gate| prod["🚀 PROD<br/>Docker · main"]
+    end
+
+    subgraph aws["☁️ AWS"]
+        direction LR
+        ec2["🖥️ EC2<br/>compute · containers"] --- rds[("🗄️ RDS<br/>relational data")]
+        etl["🔄 ETL jobs<br/>scheduled · event-driven"] --> rds
+    end
+
+    subgraph integration["🔌 Integration layer"]
+        direction LR
+        oauth["🔐 OAuth 2.0<br/>M365 · Graph · device-code"] --> mcp["⚙️ MCP servers"]
+        mcp --> skills["🧩 Skills system<br/>query · transform · report"]
+        skills --> scoping["🛡️ Per-role<br/>data scoping"]
+    end
+
+    subgraph ai["🤖 AI layer"]
+        direction LR
+        agents["🕸️ LangGraph<br/>multi-agent orchestration"] --- rag["📚 RAG<br/>knowledge synthesis"]
+        rag --- stt["🎙️ Audio → text<br/>clinical transcription"]
+        guard["✅ Validation gates<br/>deterministic post-checks"]
+    end
+
+    subgraph products["📤 Products"]
+        direction LR
+        radars["🧬 Molecular radars<br/>automated surveillance"]
+        reports["📋 Scientific reports<br/>standards-gated"]
+        prompts["⚡ Programmable prompts<br/>analytics automation"]
+    end
+
+    sources["🌐 Molecular & clinical<br/>data sources"] --> etl
+    prod -->|deploys to| ec2
+    ec2 --> mcp
+    rds --> rag
+    scoping --> agents
+    agents --> guard
+    guard --> radars & reports & prompts
+    radars -->|criteria match| hooks["🪝 Automatic hooks<br/>alerts · downstream triggers"]
+    reports --> users["👥 Reviewers & analysts"]
+    prompts --> users
+    hooks --> users
 ```
 
 ## 🧪 Current work — private portfolio
