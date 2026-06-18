@@ -69,12 +69,12 @@ Production code is private (regulated industry). What it does:
 
 | | Project | Description |
 |---|---|---|
-| 🧬 | **Molecular search radars** | Scheduled radars sweep molecular and clinical data sources; **automatic hooks** trigger downstream analysis and alerting on criteria matches. Python · AWS EC2/RDS · event-driven across DEV/QA/PROD |
-| 📋 | **Scientific report generation** | LLM pipelines drafting pharmacological research reports under established scientific criteria — structured extraction, citation discipline, validation gates. RAG + LangGraph with deterministic post-checks |
-| 🔌 | **MCP servers + Skills system** | Model Context Protocol servers exposing enterprise data/tooling as composable **skills** — safe, scoped capabilities (query, transform, report) with OAuth and per-role data scoping |
-| 🤖 | **AI enablers for analytics** | Bridges giving LLMs access to enterprise analytics software, returning **structured programmable prompts** — copy-ready artifacts that reproduce and automate analyses |
-| 🎙️ | **Audio-to-text agents** | Clinical transcription pipelines: speech → structured medical documentation with terminology normalization |
-| 🔐 | **OAuth & identity** | Device-code and delegated flows for Microsoft 365 / Graph; token lifecycle for headless agents |
+| <img src="https://api.iconify.design/lucide/radar.svg?color=%238b98a5&height=26" width="26"/> | **Molecular search radars** | Scheduled radars sweep molecular and clinical data sources; **automatic hooks** trigger downstream analysis and alerting on criteria matches. Python · AWS EC2/RDS · event-driven across DEV/QA/PROD |
+| <img src="https://api.iconify.design/lucide/scroll-text.svg?color=%238b98a5&height=26" width="26"/> | **Scientific report generation** | LLM pipelines drafting pharmacological research reports under established scientific criteria — structured extraction, citation discipline, validation gates. RAG + LangGraph with deterministic post-checks |
+| <img src="https://api.iconify.design/lucide/blocks.svg?color=%238b98a5&height=26" width="26"/> | **MCP servers + Skills system** | Model Context Protocol servers exposing enterprise data/tooling as composable **skills** — safe, scoped capabilities (query, transform, report) with OAuth and per-role data scoping |
+| <img src="https://api.iconify.design/lucide/bar-chart-3.svg?color=%238b98a5&height=26" width="26"/> | **AI enablers for analytics** | Bridges giving LLMs access to enterprise analytics software, returning **structured programmable prompts** — copy-ready artifacts that reproduce and automate analyses |
+| <img src="https://api.iconify.design/lucide/audio-lines.svg?color=%238b98a5&height=26" width="26"/> | **Audio-to-text agents** | Clinical transcription pipelines: speech → structured medical documentation with terminology normalization |
+| <img src="https://api.iconify.design/lucide/key-round.svg?color=%238b98a5&height=26" width="26"/> | **OAuth & identity** | Device-code and delegated flows for Microsoft 365 / Graph; token lifecycle for headless agents |
 
 ## 🌐 Open source
 
